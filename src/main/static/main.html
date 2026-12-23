@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login System with 2FA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Login Card -->
+  <div class="card" id="loginCard">
+    <h1>Welcome Back</h1>
+    <p class="subtitle">Please enter your details to sign in.</p>
+
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <input type="password" id="password" placeholder="Enter your password" required />
+          <button type="button" class="toggle-pw" id="togglePw">Show</button>
+        </div>
+      </div>
+
+      <div class="options">
+        <label>
+          <input type="checkbox" id="rememberMe" />
+          Remember me
+        </label>
+        <a href="#" id="forgotPwLink">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn-primary">Sign In</button>
+      <div id="statusMessage" class="message"></div>
+    </form>
+
+    <div class="demo-hint">
+      <strong>Admin:</strong> admin@example.com / password123<br />
+      <strong>Resident:</strong> resident@example.com / user1234
+    </div>
+  </div>
+
+  <!-- 2FA Verification Card -->
+  <div class="card" id="twoFactorCard">
+    <h1>Two-Factor Auth</h1>
+    <p class="subtitle">Enter the 6-digit code from Google Authenticator.</p>
+
+    <!-- Setup box so you can scan it into your phone -->
+    <div class="qr-setup">
+      <button type="button" class="link-btn" id="toggleQrBtn">Show QR code to set up Authenticator</button>
+      <div id="qrContainer" class="qr-box">
+        <img id="qrImage" alt="2FA QR Code" />
+        <p class="secret-text">Manual key: <code id="manualSecret"></code></p>
+      </div>
+    </div>
+
+    <form id="twoFactorForm" novalidate>
+      <div class="form-group">
+        <label for="totpCode">6-Digit Code</label>
+        <input
+          type="text"
+          id="totpCode"
+          class="totp-input"
+          placeholder="000000"
+          maxlength="6"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn-primary">Verify &amp; Log In</button>
+      <button type="button" class="btn-secondary" id="backToLoginBtn">Back to Login</button>
+      <div id="twoFactorMessage" class="message"></div>
+    </form>
+  </div>
+
+  <!-- Logged-in Dashboard Card -->
+  <div class="card" id="dashboard">
+    <h1>Dashboard</h1>
+    <p id="welcomeText">You are logged in.</p>
+    <button type="button" class="btn-primary" id="logoutBtn">Log Out</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
